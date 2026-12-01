@@ -2,7 +2,7 @@ from flask import Flask, request, jsonify
 import joblib
 import numpy as np
 
-app = Flask(name)
+app = Flask(_name_)
 model = joblib.load('motor_ai_model.pkl')
 
 @app.route('/')
