@@ -1,9 +1,14 @@
 from flask import Flask, request, jsonify
 import joblib
 import numpy as np
+import os
 
-app = Flask(_name_)
-model = joblib.load('motor_ai_model.pkl')
+app = Flask(name)
+
+# تحديد المسار الصحيح لملف الموديل على سيرفر Vercel
+BASE_DIR = os.path.dirname(os.path.abspath(file))
+MODEL_PATH = os.path.join(BASE_DIR, 'motor_ai_model.pkl')
+model = joblib.load(MODEL_PATH)
 
 @app.route('/')
 def home():
@@ -26,11 +31,12 @@ def predict():
     
     features = np.array([[air_temp, proc_temp, rpm, torque, temp_diff, power]])
     prediction = model.predict(features)
+    pred_val = int(prediction[0])
     
-    status = "Abnormal (Alert!)" if prediction == 1 else "Normal"
+    status = "Abnormal (Alert!)" if pred_val == 1 else "Normal"
     return jsonify({
         "status": status,
-        "failure": int(prediction)
+        "failure": pred_val
     })
 
 if name == 'main':
