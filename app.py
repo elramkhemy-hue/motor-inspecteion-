@@ -3,11 +3,9 @@ import joblib
 import numpy as np
 import os
 
-app = Flask(_name_)
+app = Flask('motor_app')
 
-# تحديد المسار الصحيح لملف الموديل على سيرفر Vercel
-BASE_DIR = os.path.dirname(os.path.abspath(file))
-MODEL_PATH = os.path.join(BASE_DIR, 'motor_ai_model.pkl')
+MODEL_PATH = os.path.join(os.getcwd(), 'motor_ai_model.pkl')
 model = joblib.load(MODEL_PATH)
 
 @app.route('/')
@@ -38,6 +36,3 @@ def predict():
         "status": status,
         "failure": pred_val
     })
-
-if _name_ == '_main_':
-    app.run(host='0.0.0.0', port=5000)
