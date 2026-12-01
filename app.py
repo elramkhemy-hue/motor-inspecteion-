@@ -3,7 +3,7 @@ import joblib
 import numpy as np
 import os
 
-app = Flask(name)
+app = Flask(_name_)
 
 # تحديد المسار الصحيح لملف الموديل على سيرفر Vercel
 BASE_DIR = os.path.dirname(os.path.abspath(file))
@@ -39,5 +39,5 @@ def predict():
         "failure": pred_val
     })
 
-if name == 'main':
+if _name_ == '_main_':
     app.run(host='0.0.0.0', port=5000)
